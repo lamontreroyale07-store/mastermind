@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>La Montre Royale — Collection</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --gold:#c7a44b;
+    --royalred:#8b0000;
+    --white:#ffffff;
+    --black:#0a0a0a;
+    --glass: rgba(255,255,255,0.85);
+  }
+
+  /* Reset & base */
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(120deg,#fff 0%, #f7eef0 40%, #fff4e0 100%);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* Container */
+  .site{
+    max-width:1200px;
+    margin:30px auto;
+    background:var(--white);
+    border-radius:14px;
+    box-shadow:0 20px 60px rgba(10,10,10,0.18);
+    overflow:hidden;
+    min-height:80vh;
+    position:relative;
+  }
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 28px;
+    border-bottom:1px solid rgba(10,10,10,0.05);
+    background:linear-gradient(90deg, rgba(199,164,75,0.03), rgba(139,0,0,0.02));
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .logo-wrap{width:78px;height:78px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--gold),#b58e30);box-shadow:0 6px 18px rgba(0,0,0,0.15)}
+  .logo{width:64px;height:64px;object-fit:contain;border-radius:6px}
+  h1{font-family:'Playfair Display',serif;margin:0;color:var(--royalred);letter-spacing:2px;font-size:20px}
+  .tag{color:#6b6b6b;font-size:12px}
+
+  nav{display:flex;gap:12px;align-items:center}
+  .nav-btn{padding:8px 12px;border-radius:8px;border:2px solid var(--royalred);text-decoration:none;font-weight:700;color:var(--royalred);cursor:pointer;background:transparent}
+  .nav-btn:hover{background:var(--royalred);color:white;transform:translateY(-2px)}
+
+  /* Layout */
+  .content{display:flex;gap:30px;padding:28px}
+  main{flex:1}
+  aside{width:340px;flex:0 0 340px}
+
+  /* Hero / intro text */
+  .hero{display:flex;gap:24px;align-items:center;padding:20px;border-radius:10px;background:linear-gradient(90deg, rgba(139,0,0,0.03), rgba(199,164,75,0.03));}
+  .hero-left{flex:1}
+  .eyebrow{font-size:12px;color:#8b8b8b;text-transform:uppercase;letter-spacing:2px}
+  .hero-title{font-family:Playfair Display;font-size:38px;margin:6px 0 10px;color:var(--royalred)}
+  .hero-lead{color:#515151;line-height:1.5}
+  .hero-cta{margin-top:16px;display:flex;gap:12px}
+  .btn{padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer}
+  .btn-primary{background:var(--royalred);color:white;border:2px solid var(--royalred)}
+  .btn-ghost{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+
+  /* Product grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
+  .card{background:linear-gradient(180deg,white,#fffaf0);padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);cursor:pointer;transition:transform .22s,box-shadow .22s}
+  .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,0.12)}
+  .card .thumb{height:180px;border-radius:10px;overflow:hidden}
+  .card h3{margin:10px 0 6px;font-size:18px;color:var(--royalred)}
+  .muted{color:#6b6b6b;font-size:13px}
+
+  /* Product details (sections) */
+  .section{display:none;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s}
+  .section.active{display:block;opacity:1;transform:translateY(0)}
+  .prod-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+  .prod-header .title{font-family:Playfair Display;font-size:28px;color:var(--royalred)}
+  .specs{margin-top:12px}
+  .gallery{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .gallery .gimg{flex:1 1 46%;height:160px;border-radius:10px;overflow:hidden;border:3px solid rgba(199,164,75,0.15)}
+  .gallery .gimg img{width:100%;height:100%;object-fit:cover}
+
+  /* slider */
+  .slider{position:relative;overflow:hidden;border-radius:12px;border:3px solid rgba(139,0,0,0.06)}
+  .slides{white-space:nowrap;transition:transform .45s ease}
+  .slide{display:inline-block;width:100%;height:360px}
+  .slide img{width:100%;height:100%;object-fit:cover}
+  .slider .arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.9);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+  .arrow.left{left:12px}
+  .arrow.right{right:12px}
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#ddd;cursor:pointer}
+  .dot.active{background:var(--royalred)}
+
+  /* video modal */
+  .modal{
+    position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:1200;
+  }
+  .modal.open{display:flex}
+  .modal .box{max-width:900px;width:94%;background:#000;padding:12px;border-radius:10px}
+  .modal video{width:100%;height:auto;display:block;border-radius:8px}
+
+  /* floating contacts */
+  .float-ws,.float-ig{position:fixed;right:18px;border-radius:999px;padding:12px 14px;background:#25d366;color:white;font-weight:700;text-decoration:none;z-index:1100;box-shadow:0 10px 30px rgba(0,0,0,0.25)}
+  .float-ig{right:18px;bottom:86px;background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
+  .float-ws{right:18px;bottom:18px}
+  .float-ig small{display:block;font-size:11px}
+
+  /* cart sidebar */
+  .cart-toggle{position:fixed;left:18px;bottom:18px;background:var(--gold);padding:12px;border-radius:999px;z-index:1100;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,0.18);font-weight:700}
+  .cart{position:fixed;right:0;top:0;width:380px;height:100vh;background:linear-gradient(180deg,#fff,#fffef8);box-shadow:-10px 0 40px rgba(0,0,0,0.14);z-index:1300;padding:20px;transform:translateX(100%);transition:transform .35s}
+  .cart.open{transform:translateX(0)}
+  .cart h3{margin-top:0;font-family:Playfair Display;color:var(--royalred)}
+  .cart-items{margin-top:10px;max-height:60vh;overflow:auto}
+  .cart-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.05)}
+  .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+  .qty{display:flex;gap:6px;align-items:center}
+  .small-btn{padding:6px 8px;border-radius:6px;border:1px solid rgba(0,0,0,0.08);cursor:pointer;background:transparent}
+
+  .checkout{margin-top:12px}
+  .checkout label{display:block;margin-top:8px;font-size:13px;color:#444}
+  .checkout input,.checkout textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);margin-top:6px}
+
+  .total{font-weight:800;margin-top:12px}
+
+  /* intro overlay */
+  .intro{
+    position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0.7),rgba(0,0,0,0.7));z-index:2000;flex-direction:column;color:white;
+  }
+  .intro.hidden{display:none}
+  .intro .logo-anim{width:160px;height:160px;border-radius:20px;background:linear-gradient(180deg,var(--gold),#b58e30);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(0,0,0,0.5);transform:scale(.6);opacity:0;animation:pop .9s forwards .3s}
+  .intro h2{font-family:Playfair Display;margin:18px 0 0;opacity:0;transform:translateY(10px);animation:fadeUp .6s forwards 1s}
+  @keyframes pop{to{transform:scale(1);opacity:1}}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+  /* responsive */
+  @media (max-width:1000px){aside{display:none}.content{padding:16px}}
+  @media (max-width:600px){.slides{min-height:220px}.slide{height:220px}}
+</style>
+</head>
+<body>
+
+<!-- INTRO ANIMATION (replace logo.png with your logo or keep it blank) -->
+<div id="intro" class="intro">
+  <div class="logo-anim"><img src="lmr.jpg" alt="logo" style="width:78px;height:78px;object-fit:contain;border-radius:6px"></div>
+  <h2 style="font-size:22px">LA MONTRE ROYALE</h2>
+  <p style="opacity:.85;margin-top:8px">Luxury Never Waits</p>
+</div>
+
+<div class="site" id="site" aria-live="polite">
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="logo-wrap"><img src="lmr.jpg" alt="logo" class="logo"></div>
+      <div>
+        <h1>LA MONTRE ROYALE</h1>
+        <div class="tag">Luxury Never Waits</div>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-btn" onclick="showSection('home')">Home</button>
+      <button class="nav-btn" onclick="showSection('collection')">Collection</button>
+      <button class="nav-btn" onclick="showSection('contact')">Contact</button>
+      <button class="nav-btn" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <!-- Body content -->
+  <div class="content">
+    <main>
+      <!-- HOME / COLLECTION -->
+      <section id="home" class="section active">
+        <div class="hero">
+          <div class="hero-left">
+            <div class="eyebrow">Limited Editions • New Arrivals</div>
+            <div class="hero-title">Timepieces that command attention</div>
+            <div class="hero-lead">Hand-finished components, Swiss movements, and materials selected for generations. Explore our curated collection.</div>
+            <div class="hero-cta">
+              <a class="btn btn-primary" onclick="showSection('collection')">Shop Collection</a>
+              <a class="btn btn-ghost" onclick="showSection('contact')">Contact Us</a>
+            </div>
+          </div>
+          <div class="hero-right" style="width:360px">
+            <div class="slider" id="home-slider" style="height:220px;">
+              <div class="slides" data-index="0">
+                <div class="slide"><img src="cart1 crop.jpg" alt=""></div>
+                <div class="slide"><img src="kalangig1 crop.jpg" alt=""></div>
+                <div class="slide"><img src="rolex1 crop.jpg" alt=""></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:22px">Featured</h2>
+        <div class="grid" id="product-grid">
+          <!-- Cards will be populated by JS from products[] -->
+        </div>
+      </section>
+
+      <!-- COLLECTION (same as home but seperate view) -->
+      <section id="collection" class="section">
+        <h2>Our Collection</h2>
+        <div class="grid" id="collection-grid"></div>
+      </section>
+
+      <!-- Product sections will be inserted here dynamically (by JS) -->
+      <div id="product-sections"></div>
+
+      <!-- Contact -->
+      <section id="contact" class="section">
+        <h2>Contact Us</h2>
+        <p style="color:#444">Email: <a href="mailto:lamontreroyale07@gmail.com">lamontreroyale07@gmail.com</a></p>
+        <p style="color:#444">Instagram: <a href="https://instagram.com/YOUR_IG" target="_blank">@la_montre_royale_</a></p>
+        <p style="color:#444">WhatsApp: <a href="https://wa.me/+923028916304" target="_blank">+923028916304</a></p>
+      </section>
+    </main>
+
+    <!-- Right column (optional description / promo) -->
+    <aside>
+      <div style="padding:18px;background:linear-gradient(180deg,#fff,#fffaf0);border-radius:12px;border:2px solid rgba(199,164,75,0.12)">
+        <h3 style="margin:0;font-family:Playfair Display;color:var(--royalred)">Handcrafted</h3>
+        <p class="muted">Each watch is inspected by master watchmakers and comes with a two-year warranty and a luxury presentation box.</p>
+
+        <h4 style="margin-top:14px">Why La Montre Royale?</h4>
+        <ul class="muted" style="padding-left:16px">
+          <li>Swiss movements</li>
+          <li>Premium materials</li>
+          <li>Limited runs</li>
+        </ul>
+
+        <div style="margin-top:12px">
+          <a class="btn btn-primary" onclick="showSection('collection')">View Collection</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div id="cart" class="cart" aria-hidden="true">
+    <h3>Your Cart</h3>
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="total" id="cart-total">Total: RS 0.00</div>
+
+    <div class="checkout">
+      <h4 style="margin-bottom:6px">Checkout</h4>
+      <label>Name</label>
+      <input id="co-name" placeholder="Full name" />
+      <label>Phone (with country code)</label>
+      <input id="co-phone" placeholder="+1..." />
+      <label>Address</label>
+      <textarea id="co-address" rows="3" placeholder="Street, City, Country"></textarea>
+      <label>Notes (optional)</label>
+      <textarea id="co-notes" rows="2" placeholder="Gift note, preferred delivery time..."></textarea>
+
+      <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="submitCheckout()">Submit Order via WhatsApp</button>
+      <button class="btn" style="width:100%;margin-top:8px" onclick="copyOrder()">Copy Order Text</button>
+    </div>
+
+    <div style="margin-top:12px">
+      <button class="btn-ghost" onclick="toggleCart()">Close</button>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div id="video-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" onclick="closeModal(event)">
+    <div class="box" onclick="event.stopPropagation()">
+      <video id="modal-video" controls></video>
+    </div>
+  </div>
+
+</div>
+
+<!-- Floating contact buttons -->
+<a class="float-ig" href="https://www.instagram.com/la_montre_royale_/?hl=en" target="_blank" title="Instagram" style="display:flex;align-items:center;gap:10px;right:18px;bottom:86px">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm10 2H7a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3z"/><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM17.5 6.5a1 1 0 11-2 0 1 1 0 012 0z"/></svg>
+  <small>@la_montre_royale_</small>
+</a>
+
+<a class="float-ws" href="https://wa.me/+923028916304" target="_blank" title="WhatsApp">
+  WhatsApp
+</a>
+
+<!-- Cart Toggle -->
+<div class="cart-toggle" onclick="toggleCart()">Cart (<span id="cart-count-bottom">0</span>)</div>
+
+<script>
+/* ---------------------------
+   Data: products
+   Replace image filenames and video files with real files.
+   product.id must be unique string.
+*/
+const usdtopkr=280;
+const products = [
+  {
+    id: 'rolex-black',
+    title: 'Rolex Premium',
+    price: 3199,
+    images: ['rolex1.jpg','rolex 2.jpg','rolex 2.jpg','rolex1.jpg'],
+    hero: 'rolex1.jpg',
+    video: 'classic-video.mp4',
+    desc: '18K gold case — Italian leather strap. Hand-finished.For more details contact on whatsapp or instagram.'
+  },
+  {
+    id: 'rolex-white',
+    title: 'Rolex Premium',
+    price: 3199,
+    images: ['rolex w1.jpg','rolex w2.jpg','rolex w2.jpg','rolex w1.jpg'],
+    hero: 'rolex w1.jpg',
+    video: 'classic-video.mp4',
+    desc: '18K gold case — Italian leather strap. Hand-finished.For more details contact on whatsapp or instagram.'
+  },
+  {
+    id: 'klangign-gold',
+    title: 'KLANGING Gold',
+    price: 5499,
+    images: ['kalangig1.jpg','kalangig2.jpg','kalangig3.jpg','4-3.jpeg'],
+    hero: 'kalangig1.jpg',
+    video: 'classic-video.mp4',
+    desc: '18K gold case — Italian leather strap. Hand-finished.For more details contact on whatsapp or instagram.'
+  },
+  {
+    id: 'hublot-white',
+    title: 'HUBLOT ',
+    price: 3499,
+    images: ['hublot w1.jpg','hublot w2.jpg','hublot w3.jpg','1-3.jpeg'],
+    hero: 'hublot w1.jpg',
+    video: 'modern-steel.mp4',
+    desc: 'Sapphire crystal — Automatic movement.'
+  },
+  {
+    id: 'hublot',
+    title: 'HUBLOT',
+    price: 3499,
+    images: ['hublot b1.jpg','hublot b2.jpg','hublot b3.jpg','hublot b1.jpg'],
+    hero: 'hublot b1.jpg',
+    video: 'limited-edition.mp4',
+    desc: 'Unique serial — Hand engraved caseback.'
+  },
+  {
+    id: 'universal-black',
+    title: 'Royal Black',
+    price: 2899,
+    images: ['universal b1.jpg','universal b2.jpg','universal b3.jpg','universal b1.jpg'],
+    hero: 'universal b1.jpg',
+    video: 'royal-black.mp4',
+    desc: 'Matte black dial — Ceramic bezel.'
+  },
+  {
+    id: 'sucess-way',
+    title: 'SUCESS WAY',
+    price: 4499,
+    images: ['sucess way g1.jpg','ucess way g2.jpg','sucess way g1.jpg','sucess way g2.jpg'],
+    hero: 'sucess way g1.jpg',
+    video: 'limited-edition.mp4',
+    desc: 'Unique serial — Hand engraved caseback.Comes with double dials.'
+  },
+  {
+    id: 'sucess-wayb',
+    title: 'SUCESS WAY',
+    price: 4499,
+    images: ['sucess way b1.jpg','sucess way b2.jpg','sucess way b1.jpg','sucess way b2.jpg'],
+    hero: 'sucess way b1.jpg',
+    video: 'limited-edition.mp4',
+    desc: 'Unique serial — Hand engraved caseback.Comes with double dials.'
+  },
+  {
+    id: 'Cartier-Automatic',
+    title: 'Cartier Automatic',
+    price: 11999,
+    images: ['cart1.jpg','cart2.jpg','cart3.jpg','cart4.jpg'],
+    hero: 'cart1.jpg',
+    video: 'limited-edition.mp4',
+    desc: 'Sapphire crystal — Automatic movement.For more details contact on whatsapp or instagram.'
+  }
+];
+
+/* ---------------------------
+   Simple cart stored in localStorage
+*/
+let cart = JSON.parse(localStorage.getItem('cart')) || {};
+function saveCart(){ localStorage.setItem('cart', JSON.stringify(cart)); renderCart(); }
+
+/* ---------------------------
+   Render product cards & product sections
+*/
+function createCardHTML(p){
+  return `
+    <div class="card" onclick="openProduct('${p.id}')">
+      <div class="thumb"><img src="${p.hero}" alt="${p.title}"></div>
+      <h3>${p.title}</h3>
+      <div class="muted">RS ${p.price.toLocaleString()}</div>
+    </div>
+  `;
+}
+
+function renderCatalog(){
+  const grid = document.getElementById('product-grid');
+  const cgrid = document.getElementById('collection-grid');
+  grid.innerHTML = products.map(createCardHTML).join('');
+  cgrid.innerHTML = products.map(createCardHTML).join('');
+}
+renderCatalog();
+
+/* create product sections (detail views) */
+function createProductSection(p){
+  const sec = document.createElement('section');
+  sec.id = p.id + '-section';
+  sec.className = 'section';
+  sec.innerHTML = `
+    <div class="prod-header">
+      <div>
+        <div class="title">${p.title}</div>
+        <div class="muted" style="margin-top:8px">${p.desc}</div>
+        <div class="specs" style="margin-top:8px"><strong>Price: RS ${p.price.toLocaleString()}</strong></div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:800;font-size:18px;color:var(--royalred)">RS ${p.price.toLocaleString()}</div>
+        <div style="margin-top:12px">
+          <button class="btn btn-primary" onclick="addToCart('${p.id}')">Add to Cart</button>
+          <button class="btn" onclick="buyNow('${p.id}')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="slider" id="slider-${p.id}" style="height:360px">
+        <div class="slides" data-index="0">
+          ${p.images.map(src => `<div class="slide"><img src="${src}" alt="${p.title}"></div>`).join('')}
+        </div>
+        <div class="arrow left" onclick="slide('${p.id}', -1)">‹</div>
+        <div class="arrow right" onclick="slide('${p.id}', 1)">›</div>
+      </div>
+      <div class="dots" id="dots-${p.id}">${p.images.map((_,i)=>`<div class="dot ${i===0?'active':''}" onclick="gotoSlide('${p.id}',${i})"></div>`).join('')}</div>
+    </div>
+
+    <div class="gallery" style="margin-top:16px">
+      ${p.images.map(src=>`<div class="gimg"><img src="${src}" alt=""></div>`).join('')}
+    </div>
+
+    <div style="margin-top:12px">
+      <button class="btn" onclick="openVideo('${p.video}')">Watch Video</button>
+      <a class="btn btn-primary" style="margin-left:10px" onclick="addToCart('${p.id}')">Add to Cart</a>
+    </div>
+
+    <a class="back" onclick="showSection('collection')">⬅ Back to Collection</a>
+  `;
+  document.getElementById('product-sections').appendChild(sec);
+
+  // initialize slider state
+  sliderState[p.id] = {index:0, timer: null};
+}
+
+/* setup all product sections */
+const sliderState = {};
+products.forEach(p => createProductSection(p));
+
+/* ---------------------------
+   Section navigation
+*/
+function showSection(name){
+  // hide intro if visible
+  document.getElementById('intro').classList.add('hidden');
+
+  document.querySelectorAll('.section').forEach(s=>{
+    s.classList.remove('active');
+  });
+  // map friendly names
+  if(name === 'collection'){ document.getElementById('collection').classList.add('active'); }
+  else if(name === 'home'){ document.getElementById('home').classList.add('active'); }
+  else if(name === 'contact'){ document.getElementById('contact').classList.add('active'); }
+  else {
+    // product-specific (id-section)
+    const el = document.getElementById(name + '-section') || document.getElementById(name);
+    if(el) el.classList.add('active');
+  }
+  // stop any autoplay timers except for active product
+  for(const k in sliderState){
+    clearInterval(sliderState[k].timer);
+    sliderState[k].timer = null;
+  }
+  // start slider for visible product if any
+  for(const k in sliderState){
+    const sec = document.getElementById(k + '-section');
+    if(sec && sec.classList.contains('active')) startAutoSlide(k);
+  }
+}
+
+/* ---------------------------
+   Open product from card
+*/
+function openProduct(id){
+  showSection(id);
+  // scroll to top of site view
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------------------------
+   Slider logic (per product)
+*/
+function slide(id, dir){
+  const slidesEl = document.querySelector(`#slider-${id} .slides`);
+  const imgs = slidesEl.querySelectorAll('.slide').length;
+  let index = parseInt(slidesEl.dataset.index||0,10);
+  index = (index + dir + imgs) % imgs;
+  slidesEl.dataset.index = index;
+  const w = slidesEl.parentElement.clientWidth;
+  slidesEl.style.transform = `translateX(${-index * w}px)`;
+  updateDots(id, index);
+}
+function gotoSlide(id, idx){
+  const slidesEl = document.querySelector(`#slider-${id} .slides`);
+  const w = slidesEl.parentElement.clientWidth;
+  slidesEl.dataset.index = idx;
+  slidesEl.style.transform = `translateX(${-idx * w}px)`;
+  updateDots(id, idx);
+}
+function updateDots(id,index){
+  const dots = document.getElementById('dots-'+id).children;
+  for(let i=0;i<dots.length;i++){ dots[i].classList.toggle('active', i===index) }
+}
+function startAutoSlide(id){
+  const slidesEl = document.querySelector(`#slider-${id} .slides`);
+  if(!slidesEl) return;
+  const imgs = slidesEl.querySelectorAll('.slide').length;
+  if(imgs <= 1) return;
+  // ensure previous timer cleared
+  clearInterval(sliderState[id].timer);
+  sliderState[id].timer = setInterval(()=> { slide(id, 1); }, 3000);
+}
+
+/* on resize, adjust slide widths so transform remains correct */
+window.addEventListener('resize', ()=> {
+  for(const k in sliderState){
+    const slidesEl = document.querySelector(`#slider-${k} .slides`);
+    if(!slidesEl) continue;
+    const index = parseInt(slidesEl.dataset.index||0,10);
+    const w = slidesEl.parentElement.clientWidth;
+    slidesEl.style.transform = `translateX(${-index * w}px)`;
+  }
+});
+
+/* Home slider basic autoplay */
+(function initHomeSlider(){
+  const el = document.querySelector('#home-slider .slides');
+  if(!el) return;
+  let i=0;
+  const total = el.children.length;
+  setInterval(()=>{
+    i = (i+1) % total;
+    const w = el.parentElement.clientWidth;
+    el.style.transform = `translateX(${-i * w}px)`;
+  },3500);
+})();
+
+/* ---------------------------
+   Video modal controls
+*/
+function openVideo(src){
+  const modal = document.getElementById('video-modal');
+  const video = document.getElementById('modal-video');
+  video.src = src;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  video.play().catch(()=>{});
+}
+function closeModal(e){
+  const modal = document.getElementById('video-modal');
+  const video = document.getElementById('modal-video');
+  video.pause();
+  video.src = '';
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+}
+
+/* ---------------------------
+   Cart functions
+*/
+function addToCart(id){
+  if(!cart[id]) cart[id] = {id, qty:0};
+  cart[id].qty += 1;
+  saveCart();
+  openCartAndNotify();
+}
+function removeFromCart(id){
+  delete cart[id];
+  saveCart();
+}
+function changeQty(id, delta){
+  if(!cart[id]) return;
+  cart[id].qty += delta;
+  if(cart[id].qty <= 0) delete cart[id];
+  saveCart();
+}
+function setQty(id, val){
+  if(!cart[id]) return;
+  cart[id].qty = Math.max(1, val|0);
+  saveCart();
+}
+function renderCart(){
+  const container = document.getElementById('cart-items');
+  container.innerHTML = '';
+  let total = 0, count = 0;
+  for(const id in cart){
+    const p = products.find(x=>x.id===id);
+    if(!p) continue;
+    const itemTotal = p.price * cart[id].qty;
+    total += itemTotal;
+    count += cart[id].qty;
+    const node = document.createElement('div');
+    node.className = 'cart-item';
+    node.innerHTML = `
+      <img src="${p.images[0]}" alt="${p.title}">
+      <div style="flex:1">
+        <div style="font-weight:700">${p.title}</div>
+        <div style="color:#666;font-size:13px">RS ${p.price.toLocaleString()} × ${cart[id].qty} = RS ${itemTotal.toLocaleString()}</div>
+        <div class="qty" style="margin-top:8px">
+          <button class="small-btn" onclick="changeQty('${id}', -1)">-</button>
+          <input style="width:46px;padding:6px;border-radius:6px;border:1px solid #eee;text-align:center" value="${cart[id].qty}" onchange="setQty('${id}', this.value)">
+          <button class="small-btn" onclick="changeQty('${id}', 1)">+</button>
+          <button class="small-btn" style="margin-left:8px" onclick="removeFromCart('${id}')">Remove</button>
+        </div>
+      </div>
+    `;
+    container.appendChild(node);
+  }
+  document.getElementById('cart-total').textContent = `Total: RS ${total.toLocaleString()}`;
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('cart-count-bottom').textContent = count;
+}
+renderCart();
+
+/* open cart UI and optionally show a small visual notice */
+function toggleCart(){
+  const el = document.getElementById('cart');
+  el.classList.toggle('open');
+  el.setAttribute('aria-hidden', !el.classList.contains('open'));
+}
+function openCartAndNotify(){
+  renderCart();
+  const el = document.getElementById('cart');
+  el.classList.add('open');
+  el.setAttribute('aria-hidden','false');
+  // small pulse
+  document.querySelector('.cart-toggle').style.transform = 'scale(1.06)';
+  setTimeout(()=>document.querySelector('.cart-toggle').style.transform = '', 220);
+}
+
+/* ---------------------------
+   Checkout: build order message and open WhatsApp with prefilled text
+*/
+function submitCheckout(){
+  const name = document.getElementById('co-name').value.trim();
+  const phone = document.getElementById('co-phone').value.trim();
+  const address = document.getElementById('co-address').value.trim();
+  const notes = document.getElementById('co-notes').value.trim();
+  if(!name || !phone || !address){ alert('Please fill name, phone and address'); return; }
+  const message = buildOrderMessage({name,phone,address,notes});
+  // open WhatsApp (replace YOURNUMBER with your business number)
+  const waNumber = 'YOURNUMBER'; // <-- set your phone number here (no + sign, include country code)
+  const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+  window.open(url,'_blank');
+}
+
+/* copy order text to clipboard */
+function copyOrder(){
+  const name = document.getElementById('co-name').value.trim();
+  const phone = document.getElementById('co-phone').value.trim();
+  const address = document.getElementById('co-address').value.trim();
+  const notes = document.getElementById('co-notes').value.trim();
+  const message = buildOrderMessage({name,phone,address,notes});
+  navigator.clipboard?.writeText(message).then(()=> alert('Order copied to clipboard'), ()=> alert('Could not copy — please select and copy manually.'));
+}
+
+function buildOrderMessage({name,phone,address,notes}){
+  let lines = [];
+  lines.push('New order from La Montre Royale');
+  lines.push('------------------------------');
+  lines.push(`Name: ${name}`);
+  lines.push(`Phone: ${phone}`);
+  lines.push(`Address: ${address}`);
+  lines.push('');
+  lines.push('Order details:');
+  let total = 0;
+  for(const id in cart){
+    const p = products.find(x=>x.id===id);
+    if(!p) continue;
+    const qty = cart[id].qty;
+    lines.push(`- ${p.title} x ${qty} = RS ${(p.price * qty).toLocaleString()}`);
+    total += p.price * qty;
+  }
+  lines.push('');
+  lines.push(`Total: RS ${total.toLocaleString()}`);
+  if(notes) { lines.push('Notes: ' + notes) }
+  lines.push('');
+  lines.push('Please confirm payment & delivery details. Thank you!');
+  return lines.join('\n');
+}
+
+/* Buy Now: add item and open cart + checkout */
+function buyNow(id){
+  cart = JSON.parse(localStorage.getItem('cart')) || {};
+  if(!cart[id]) cart[id] = {id, qty:0};
+  cart[id].qty += 1;
+  saveCart();
+  openCartAndNotify();
+  // optionally pre-focus name field
+  setTimeout(()=> document.getElementById('co-name').focus(), 400);
+}
+
+/* on initial load, create product cards into DOM (already done by renderCatalog)
+   but also attach event listeners to ensure product sections slide widths are correct
+*/
+window.addEventListener('load', ()=> {
+  // hide intro after animation (2s)
+  setTimeout(()=>document.getElementById('intro').classList.add('hidden'), 1800);
+
+  // size slider slides
+  for(const p of products){
+    const slidesEl = document.querySelector(`#slider-${p.id} .slides`);
+    if(!slidesEl) continue;
+    const parent = slidesEl.parentElement;
+    // set width for each slide to parent width (done by CSS but transform depends on width)
+    const w = parent.clientWidth;
+    slidesEl.dataset.index = 0;
+    slidesEl.style.transform = `translateX(0px)`;
+    // start autoplay when its section becomes active later
+  }
+});
+
+/* Ensure product detail slides re-compute width on tab open */
+document.addEventListener('click', e=>{
+  // if a product section was activated, start autoplay for it
+  // this is handled in showSection
+});
+
+</script>
+
+</body>
+</html>
